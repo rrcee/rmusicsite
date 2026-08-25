@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>r/music — Music without limits</title>
+    <meta name="description" content="r/music is a free, open-source Android music client powered by YouTube Music — lossless cache, SponsorBlock, synced lyrics, zero telemetry.">
+    <meta property="og:title" content="r/music — Music without limits">
+    <meta property="og:description" content="Open-source Android music client powered by YouTube Music. Offline cache, no ads, no tracking.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#f7f3f0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c1018' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/svg%3E">
+
+    <!-- Type: Fraunces (display serif) + Inter Tight (geometric sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Film grain over the whole page (cinematic finish, near-invisible) -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ============ NAVIGATION (floats on the gradient) ============ -->
+    <header id="site-nav">
+        <a class="logo" href="#top">R/MUSIC</a>
+        <div class="nav-cluster">
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#features">Features</a>
+                <a href="#approach">Approach</a>
+                <a href="#faq">FAQ</a>
+                <span class="nav-rule" aria-hidden="true"></span>
+                <a href="https://github.com/rrcee/rmusiccode" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+            <a class="nav-download" href="#download">Download</a>
+        </div>
+        <button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="15" x2="20" y2="15"/></svg>
+        </button>
+    </header>
+
+    <!-- Mobile slide-down menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <a class="mobile-menu-link" href="#features">Features</a>
+        <a class="mobile-menu-link" href="#approach">Approach</a>
+        <a class="mobile-menu-link" href="#faq">FAQ</a>
+        <a class="mobile-menu-link" href="https://github.com/rrcee/rmusiccode" target="_blank" rel="noopener">GitHub</a>
+        <a class="mobile-menu-link menu-cta" href="#download">Download</a>
+    </div>
+
+    <main id="top">
+
+        <!-- ============ HERO — the Dawn Arc ============ -->
+        <section class="hero">
+            <h1 class="hero-title">
+                Music without
+                <span class="dissolve">limits.</span>
+            </h1>
+            <div class="hero-actions">
+                <a class="pill hero-solid" href="#download">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download APK
+                </a>
+                <span class="hero-dl-note">v2 out now · Android 12+</span>
+            </div>
+            <a class="pill ghost hero-cta" href="#download">Get the app</a>
+            <p class="hero-caption">Free · Open source · Powered by YouTube Music</p>
+        </section>
+
+        <!-- ============ TICKER — dawn-to-day transition band ============ -->
+        <div class="ticker-band" aria-hidden="true">
+            <div class="ticker-track"><span>LOSSLESS CACHE&nbsp;&nbsp;✦&nbsp;&nbsp;SPONSORBLOCK&nbsp;&nbsp;✦&nbsp;&nbsp;SYNCED LYRICS&nbsp;&nbsp;✦&nbsp;&nbsp;ZERO ADS&nbsp;&nbsp;✦&nbsp;&nbsp;OFFLINE&nbsp;&nbsp;✦&nbsp;&nbsp;</span><span>LOSSLESS CACHE&nbsp;&nbsp;✦&nbsp;&nbsp;SPONSORBLOCK&nbsp;&nbsp;✦&nbsp;&nbsp;SYNCED LYRICS&nbsp;&nbsp;✦&nbsp;&nbsp;ZERO ADS&nbsp;&nbsp;✦&nbsp;&nbsp;OFFLINE&nbsp;&nbsp;✦&nbsp;&nbsp;</span><span>LOSSLESS CACHE&nbsp;&nbsp;✦&nbsp;&nbsp;SPONSORBLOCK&nbsp;&nbsp;✦&nbsp;&nbsp;SYNCED LYRICS&nbsp;&nbsp;✦&nbsp;&nbsp;ZERO ADS&nbsp;&nbsp;✦&nbsp;&nbsp;OFFLINE&nbsp;&nbsp;✦&nbsp;&nbsp;</span><span>LOSSLESS CACHE&nbsp;&nbsp;✦&nbsp;&nbsp;SPONSORBLOCK&nbsp;&nbsp;✦&nbsp;&nbsp;SYNCED LYRICS&nbsp;&nbsp;✦&nbsp;&nbsp;ZERO ADS&nbsp;&nbsp;✦&nbsp;&nbsp;OFFLINE&nbsp;&nbsp;✦&nbsp;&nbsp;</span>
+            </div>
+        </div>
+
+        <!-- ============ SCREENS â€” real app UI, rebuilt in HTML ============ -->
+        <section class="section" id="demo">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">Inside the app</p>
+                <h2 class="display">Every screen,<br>considered.</h2>
+            </header>
+
+            <!-- Mode Selector Switcher -->
+            <div class="mode-switcher-container" data-reveal>
+                <div class="mode-switcher">
+                    <button class="mode-btn active" data-target="normal-shots">Normal Player</button>
+                    <button class="mode-btn" data-target="dume-shots">Dum E Mode</button>
+                </div>
+            </div>
+
+            <!-- Normal Player Row -->
+            <div class="shots-row" id="normal-shots">
+                <!-- SPLASH -->
+                <div class="phone-wrapper" data-reveal>
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/normal/splash_screen.jpeg" alt="Splash Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Splash Screen</div>
+                </div>
+
+                <!-- HOME -->
+                <div class="phone-wrapper" data-reveal data-reveal-delay="1">
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/normal/home_screen.jpeg" alt="Home Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Home Screen</div>
+                </div>
+
+                <!-- PLAYER -->
+                <div class="phone-wrapper" data-reveal data-reveal-delay="2">
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/normal/player.jpeg" alt="Player Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Player Screen</div>
+                </div>
+
+                <!-- RECENTLY PLAYED -->
+                <div class="phone-wrapper" data-reveal>
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/normal/recently_played.jpeg" alt="Recently Played" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Recently Played</div>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="phone-wrapper" data-reveal data-reveal-delay="1">
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/normal/search.jpeg" alt="Search Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Search Screen</div>
+                </div>
+
+                <!-- MIX / LIBRARY -->
+                <div class="phone-wrapper" data-reveal data-reveal-delay="2">
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/normal/mix.jpeg" alt="Library / Mix Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Library & Mixes</div>
+                </div>
+
+                <!-- YOUTUBE PLAYLISTS -->
+                <div class="phone-wrapper" data-reveal>
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/normal/youtube_playlists.jpeg" alt="YouTube Playlists Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">YouTube Playlists</div>
+                </div>
+            </div>
+
+            <!-- Dum E Mode Row (Hidden initially) -->
+            <div class="shots-row d-none" id="dume-shots">
+                <!-- DUM E HOME -->
+                <div class="phone-wrapper" data-reveal>
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/dume/dum_e_home_screen.jpeg" alt="Dum E Home Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Home Screen</div>
+                </div>
+
+                <!-- DUM E SEARCH -->
+                <div class="phone-wrapper" data-reveal data-reveal-delay="1">
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/dume/dum_e_search.jpeg" alt="Dum E Search Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Search Screen</div>
+                </div>
+
+                <!-- DUM E DOWNLOADS -->
+                <div class="phone-wrapper" data-reveal data-reveal-delay="2">
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/dume/dum_e_downloads.jpeg" alt="Dum E Downloads Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Downloads Screen</div>
+                </div>
+
+                <!-- DUM E SETTINGS -->
+                <div class="phone-wrapper" data-reveal>
+                    <div class="phone sm">
+                        <div class="pscr img-mode">
+                            <img src="assets/dume/dum_e_settings.jpeg" alt="Dum E Settings Screen" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="phone-label">Settings Screen</div>
+                </div>
+            </div>
+        </section>
+        <!-- ============ APPROACH — three process cards ============ -->
+        <section class="section" id="approach">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">Approach</p>
+                <h2 class="display">Listen. Discover. Keep.</h2>
+            </header>
+
+            <div class="card-grid">
+                <article class="process-card" data-reveal>
+                    <div class="pc-body">
+                        <h3>Listen</h3>
+                        <p>Stream anything from YouTube Music's catalogue at up to 320 kbps, with gapless transitions and a queue that behaves.</p>
+                    </div>
+                    <img src="assets/normal/player.jpeg" alt="Player Screen Showing Currently Playing Music" loading="lazy">
+                </article>
+
+                <article class="process-card" data-reveal data-reveal-delay="1">
+                    <div class="pc-body">
+                        <h3>Discover</h3>
+                        <p>Radios, charts and related tracks surface the next thing worth hearing — SponsorBlock quietly skips what isn't.</p>
+                    </div>
+                    <img src="assets/normal/search.jpeg" alt="Search Screen Showing Music Genres and Explore Categories" loading="lazy">
+                </article>
+
+                <article class="process-card" data-reveal data-reveal-delay="2">
+                    <div class="pc-body">
+                        <h3>Keep</h3>
+                        <p>Download what you love. Everything you play stays on your device — no account required, no telemetry, ever.</p>
+                    </div>
+                    <img src="assets/normal/mix.jpeg" alt="Library Screen Showing Playlists and Liked Music" loading="lazy">
+                </article>
+            </div>
+        </section>
+
+        <!-- ============ FEATURES ============ -->
+        <section class="section" id="features">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">Features</p>
+                <h2 class="display">No compromises.</h2>
+            </header>
+
+            <div class="feature-grid">
+                <article class="feature-card" data-reveal>
+                    <h3>Fluid material design</h3>
+                    <p>Dynamic palettes pulled from the album art, tuned for modern screen ratios — dark mode done properly.</p>
+                </article>
+                <article class="feature-card" data-reveal data-reveal-delay="1">
+                    <h3>YouTube Music backend</h3>
+                    <p>Direct, lightweight API access to playlists, recommendations and search — no containers, no overhead.</p>
+                </article>
+                <article class="feature-card" data-reveal data-reveal-delay="2">
+                    <h3>Zero telemetry</h3>
+                    <p>No analytics, no ad SDKs, no tracking packages. Your listening profile never leaves the device.</p>
+                </article>
+                <article class="feature-card" data-reveal data-reveal-delay="3">
+                    <h3>Native haptics</h3>
+                    <p>Precise tactile ticks on every press and scrub — hardware feedback wired through the whole interface.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section" id="faq">
+            <header class="section-head" data-reveal>
+                <p class="eyebrow">FAQ</p>
+                <h2 class="display">Questions, answered.</h2>
+            </header>
+
+            <div class="faq-list" data-reveal data-reveal-delay="1">
+                <details class="faq-item">
+                    <summary>Is r/music really free?
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <p>Yes — completely. Open source under the MIT license, no ads, no subscription, no premium tier. Every feature ships in the free APK.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do I need YouTube Premium?
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <p>No. Streaming works with YouTube Music's public data and needs no account at all. Signing in is optional and only adds your own playlists and likes.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I listen offline?
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <p>Yes — downloads plus a smart local cache keep recent listens playable with no connection at all.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does it cast to my TV?
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <p>Yes. Cast to any Chromecast or Android TV with the default media receiver — album art, progress and synced lyrics follow the song.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What do I need to run it?
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <p>Android 12 or newer. Experimental desktop builds exist for Windows, macOS and Linux.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ============ DOWNLOAD — dark ground bookend ============ -->
+        <section class="dark-ground" id="download">
+            <div class="ember" aria-hidden="true"></div>
+            <div class="dg-inner" data-reveal>
+                <h2 class="dg-title">Take it with you.</h2>
+                <p class="dg-sub">Compiled straight from source. Android 12+.</p>
+                <div class="dl-card">
+                    <div class="dl-meta">
+                        <span class="dl-name">r-music-v2.0-release.apk</span>
+                        <code class="dl-sha">SHA-256 · 8ee545853f6f4f1e7f330b94ef861838b45c8150afea803afd4ab8023feb80b2</code>
+                    </div>
+                    <a class="pill ghost light" href="downloads/rmusic.apk" download>Download APK</a>
+                </div>
+                <footer class="site-footer">
+                    <span>© 2026 r/music — MIT License</span>
+                    <span class="foot-links">
+                        <a href="https://github.com/rrcee/rmusiccode" target="_blank" rel="noopener">GitHub</a>
+                        <span aria-hidden="true">·</span>
+                        <span>A fork of SimpMusic</span>
+                    </span>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
